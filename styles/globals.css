@@ -1,0 +1,443 @@
+@import 'tailwindcss';
+
+/* Tailwind v4 scans these directories for utility usage. */
+@source "../app";
+@source "../components";
+@source "../constants";
+@source "../lib";
+
+/* Class-based dark mode so the toggle can override the OS preference. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ==========================================================================
+   1. DESIGN TOKENS  —  the entire visual theme lives in this block.
+   Swap these values to re-skin the site; no component needs to change.
+   ========================================================================== */
+
+:root {
+  /* -- Brand: "Noor" emerald ------------------------------------------- */
+  --brand-50: #f1faf5;
+  --brand-100: #dcf2e6;
+  --brand-200: #bbe5cf;
+  --brand-300: #8ed1b1;
+  --brand-400: #59b58e;
+  --brand-500: #349a72;
+  --brand-600: #217c5c;
+  --brand-700: #1b634b;
+  --brand-800: #184f3e;
+  --brand-900: #154134;
+  --brand-950: #0a251e;
+
+  /* -- Accent: antique gold -------------------------------------------- */
+  --gold-50: #fdf9ed;
+  --gold-100: #faf0cf;
+  --gold-200: #f4df9f;
+  --gold-300: #ecc766;
+  --gold-400: #e5b13c;
+  --gold-500: #d99a24;
+  --gold-600: #bd7a1a;
+  --gold-700: #96591a;
+  --gold-800: #7c471c;
+  --gold-900: #6a3b1a;
+  --gold-950: #3d1e0a;
+
+  /* -- Warm neutrals ---------------------------------------------------- */
+  --sand-50: #fbfaf7;
+  --sand-100: #f4f2ec;
+  --sand-200: #e8e5db;
+  --sand-300: #d6d2c4;
+  --sand-400: #b0aa98;
+  --sand-500: #8a8474;
+  --sand-600: #6b6659;
+  --sand-700: #524e44;
+  --sand-800: #3a3831;
+  --sand-900: #24231f;
+  --sand-950: #131311;
+
+  /* -- Semantic surface tokens (light theme) ---------------------------- */
+  --background: #fbfaf7;
+  --background-alt: #f4f2ec;
+  --foreground: #14211c;
+  --card: #ffffff;
+  --card-foreground: #14211c;
+  --muted: #f4f2ec;
+  --muted-foreground: #56635c;
+  --border: #e4e2d9;
+  --input-border: #d6d3c8;
+  --ring: #217c5c;
+
+  --primary: #217c5c;
+  --primary-hover: #1b634b;
+  --primary-foreground: #ffffff;
+  --primary-soft: #e7f5ee;
+
+  --accent: #bd7a1a;
+  --accent-foreground: #ffffff;
+  --accent-soft: #fdf6e4;
+
+  --success: #197a52;
+  --success-soft: #e6f5ee;
+  --danger: #b42318;
+  --danger-soft: #fdeceb;
+
+  /* -- Elevation --------------------------------------------------------- */
+  --shadow-soft: 0 1px 2px rgb(20 33 28 / 0.04), 0 4px 16px -8px rgb(20 33 28 / 0.10);
+  --shadow-card: 0 1px 3px rgb(20 33 28 / 0.05), 0 12px 32px -16px rgb(20 33 28 / 0.16);
+  --shadow-lift: 0 2px 6px rgb(20 33 28 / 0.06), 0 24px 48px -20px rgb(20 33 28 / 0.22);
+  --shadow-glow: 0 12px 40px -12px rgb(33 124 92 / 0.45);
+
+  /* -- Motion ------------------------------------------------------------ */
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+
+  color-scheme: light;
+}
+
+.dark {
+  --background: #08110e;
+  --background-alt: #0d1a15;
+  --foreground: #e9f0eb;
+  --card: #0f1c17;
+  --card-foreground: #e9f0eb;
+  --muted: #14231d;
+  --muted-foreground: #9cada4;
+  --border: #1f322a;
+  --input-border: #294036;
+  --ring: #59b58e;
+
+  --primary: #3fae82;
+  --primary-hover: #59b58e;
+  --primary-foreground: #04120c;
+  --primary-soft: #10261e;
+
+  --accent: #e5b13c;
+  --accent-foreground: #1f1403;
+  --accent-soft: #241a09;
+
+  --success: #4ec38f;
+  --success-soft: #10261e;
+  --danger: #f5837a;
+  --danger-soft: #2a1210;
+
+  --shadow-soft: 0 1px 2px rgb(0 0 0 / 0.4), 0 4px 16px -8px rgb(0 0 0 / 0.5);
+  --shadow-card: 0 1px 3px rgb(0 0 0 / 0.45), 0 12px 32px -16px rgb(0 0 0 / 0.7);
+  --shadow-lift: 0 2px 6px rgb(0 0 0 / 0.5), 0 24px 48px -20px rgb(0 0 0 / 0.85);
+  --shadow-glow: 0 12px 40px -12px rgb(63 174 130 / 0.35);
+
+  color-scheme: dark;
+}
+
+/* ==========================================================================
+   2. TOKEN → TAILWIND MAPPING
+   `inline` keeps the var() reference in the generated CSS, so switching to
+   .dark instantly re-themes every utility without a re-render.
+   ========================================================================== */
+
+@theme inline {
+  --color-brand-50: var(--brand-50);
+  --color-brand-100: var(--brand-100);
+  --color-brand-200: var(--brand-200);
+  --color-brand-300: var(--brand-300);
+  --color-brand-400: var(--brand-400);
+  --color-brand-500: var(--brand-500);
+  --color-brand-600: var(--brand-600);
+  --color-brand-700: var(--brand-700);
+  --color-brand-800: var(--brand-800);
+  --color-brand-900: var(--brand-900);
+  --color-brand-950: var(--brand-950);
+
+  --color-gold-50: var(--gold-50);
+  --color-gold-100: var(--gold-100);
+  --color-gold-200: var(--gold-200);
+  --color-gold-300: var(--gold-300);
+  --color-gold-400: var(--gold-400);
+  --color-gold-500: var(--gold-500);
+  --color-gold-600: var(--gold-600);
+  --color-gold-700: var(--gold-700);
+  --color-gold-800: var(--gold-800);
+  --color-gold-900: var(--gold-900);
+  --color-gold-950: var(--gold-950);
+
+  --color-sand-50: var(--sand-50);
+  --color-sand-100: var(--sand-100);
+  --color-sand-200: var(--sand-200);
+  --color-sand-300: var(--sand-300);
+  --color-sand-400: var(--sand-400);
+  --color-sand-500: var(--sand-500);
+  --color-sand-600: var(--sand-600);
+  --color-sand-700: var(--sand-700);
+  --color-sand-800: var(--sand-800);
+  --color-sand-900: var(--sand-900);
+  --color-sand-950: var(--sand-950);
+
+  --color-background: var(--background);
+  --color-background-alt: var(--background-alt);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-input-border: var(--input-border);
+  --color-ring: var(--ring);
+
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary-soft: var(--primary-soft);
+
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent-soft: var(--accent-soft);
+
+  --color-success: var(--success);
+  --color-success-soft: var(--success-soft);
+  --color-danger: var(--danger);
+  --color-danger-soft: var(--danger-soft);
+
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-display: var(--font-jakarta), var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-arabic: var(--font-amiri), 'Traditional Arabic', serif;
+
+  --shadow-soft: var(--shadow-soft);
+  --shadow-card: var(--shadow-card);
+  --shadow-lift: var(--shadow-lift);
+  --shadow-glow: var(--shadow-glow);
+
+  --radius-4xl: 2rem;
+  --radius-5xl: 2.5rem;
+
+  --animate-marquee: marquee 40s linear infinite;
+  --animate-float: float 7s ease-in-out infinite;
+  --animate-shimmer: shimmer 2.2s linear infinite;
+  --animate-pulse-ring: pulse-ring 2.4s var(--ease-out-soft) infinite;
+}
+
+/* ==========================================================================
+   3. BASE LAYER
+   ========================================================================== */
+
+@layer base {
+  * {
+    border-color: var(--border);
+  }
+
+  html {
+    scroll-behavior: smooth;
+    /* Offset anchor targets so the sticky header never covers a heading. */
+    scroll-padding-top: 6rem;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background-color: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-display);
+    font-weight: 700;
+    letter-spacing: -0.022em;
+    text-wrap: balance;
+    color: var(--foreground);
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  /* A single, consistent, high-contrast focus ring for keyboard users. */
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+
+  ::selection {
+    background-color: var(--primary);
+    color: var(--primary-foreground);
+  }
+
+  /* Custom scrollbar — subtle, and only where the platform supports it. */
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: var(--background-alt);
+  }
+  ::-webkit-scrollbar-thumb {
+    background: color-mix(in oklab, var(--primary) 45%, transparent);
+    border-radius: 9999px;
+    border: 2px solid var(--background-alt);
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--primary);
+  }
+
+  /* Honour the OS reduced-motion preference across every animation. */
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+/* ==========================================================================
+   4. COMPONENT UTILITIES
+   ========================================================================== */
+
+@layer components {
+  /* Section wrapper spacing used by every page block. */
+  .section-y {
+    padding-block: 4.5rem;
+  }
+
+  @media (min-width: 768px) {
+    .section-y {
+      padding-block: 6rem;
+    }
+  }
+
+  @media (min-width: 1280px) {
+    .section-y {
+      padding-block: 7.5rem;
+    }
+  }
+
+  /* Gradient text used for the highlighted word in headlines. */
+  .text-gradient-brand {
+    background-image: linear-gradient(
+      110deg,
+      var(--primary) 0%,
+      var(--brand-400) 45%,
+      var(--gold-500) 100%
+    );
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  /* Frosted card used by the navbar and floating panels. */
+  .glass {
+    background-color: color-mix(in oklab, var(--card) 78%, transparent);
+    backdrop-filter: blur(16px) saturate(160%);
+    -webkit-backdrop-filter: blur(16px) saturate(160%);
+  }
+
+  /* Islamic eight-point star (Khatim) lattice, drawn with a tiled SVG. */
+  .pattern-islamic {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cg fill='none' stroke='%23217c5c' stroke-width='1'%3E%3Cpath d='M32 2 62 32 32 62 2 32Z'/%3E%3Crect x='11' y='11' width='42' height='42'/%3E%3Cpath d='M32 18 46 32 32 46 18 32Z' opacity='.55'/%3E%3C/g%3E%3C/svg%3E");
+    background-size: 64px 64px;
+  }
+
+  /* Soft radial "noor" (light) glow behind hero and CTA sections. */
+  .glow-radial {
+    background-image: radial-gradient(
+      60% 60% at 50% 0%,
+      color-mix(in oklab, var(--primary) 22%, transparent) 0%,
+      transparent 70%
+    );
+  }
+
+  /* Shared surface for cards across the site. */
+  .surface-card {
+    background-color: var(--card);
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow-soft);
+    border-radius: var(--radius-3xl);
+  }
+
+  /* Decorative divider with a centred ornament. */
+  .rule-ornament {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    color: color-mix(in oklab, var(--primary) 55%, transparent);
+  }
+  .rule-ornament::before,
+  .rule-ornament::after {
+    content: '';
+    height: 1px;
+    flex: 1;
+    background-image: linear-gradient(
+      to right,
+      transparent,
+      color-mix(in oklab, var(--primary) 35%, transparent),
+      transparent
+    );
+  }
+}
+
+/* ==========================================================================
+   5. KEYFRAMES
+   ========================================================================== */
+
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-14px);
+  }
+}
+
+@keyframes shimmer {
+  from {
+    background-position: -200% 0;
+  }
+  to {
+    background-position: 200% 0;
+  }
+}
+
+@keyframes pulse-ring {
+  0% {
+    transform: scale(0.85);
+    opacity: 0.7;
+  }
+  70% {
+    transform: scale(1.35);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.35);
+    opacity: 0;
+  }
+}
+
+/* Route-level loading bar shown by app/loading.tsx. */
+@keyframes progress-sweep {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(400%);
+  }
+}
